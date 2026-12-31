@@ -1,0 +1,3 @@
+# Regional bank portfolio construction
+Historical ECON 5220 group project dashboard by David Njihia Ndungu (factor research contribution; group risk estimation and allocation). March 1, 2025 information date. Derived results only; no raw Bloomberg data. Ten banks, 200 bank-quarter observations, eight factors, Fama–MacBeth, rank IC, Ledoit–Wolf covariance and constrained mean–variance optimization. Reported quarterly volatility reduced from 15.34% to 13.87% with nearly unchanged fitted returns; not realized performance. Interactive SciPy optimization uses rounded report inputs and may differ slightly from original Excel Solver weights.
+Run: pip install -r requirements.txt; streamlit run app.py. Tests: python -m unittest discover -s tests.
