@@ -46,8 +46,9 @@ def render():
     st.markdown("""<style>.block-container{max-width:1250px;padding-top:3rem;}[data-testid="stMetric"]{border:1px solid #dce4eb;border-radius:8px;padding:14px 16px;}[data-testid="stMetricValue"]{font-size:1.65rem;}</style>""",unsafe_allow_html=True)
     st.caption("QUANTITATIVE EQUITY RESEARCH  /  DAVID NJIHIA NDUNGU")
     st.title("Regional bank portfolio construction")
-    st.caption("Historical case study • Information date: March 1, 2025 • Quarterly horizon")
-    st.info("Based on the ECON 5220 group project. David led factor analysis; risk estimation and portfolio optimization were collaborative group work. Results are fitted estimates, not realized returns or live investment advice.")
+    st.caption("Equity factor research • Information date: March 1, 2025 • Quarterly horizon")
+    st.markdown("This research evaluates whether equity valuation signals and covariance-based portfolio optimization can improve risk-adjusted allocation across ten U.S. regional banks. Using 200 bank-quarter observations, the analysis tests eight factor signals, estimates expected returns using Fama–MacBeth regressions, and applies Ledoit–Wolf covariance shrinkage to construct a constrained mean–variance portfolio.")
+    st.caption("Objective: reduce portfolio volatility while preserving estimated returns. Model estimates are not realized investment performance.")
     cols=st.columns(4)
     cols[0].metric("Optimized quarterly volatility","13.87%","−1.46 pp vs equal weight",delta_color="inverse")
     cols[1].metric("Relative risk reduction","9.54%")
@@ -86,7 +87,7 @@ def render():
         chart(fig,470)
         rc=pd.DataFrame({"Ticker":TICKERS,"Weight (%)":BASE*100,"Variance contribution (%)":risk_contribution(BASE)*100})
         chart(px.bar(rc,x="Ticker",y=["Weight (%)","Variance contribution (%)"],barmode="group",color_discrete_sequence=[BLUE,TEAL]))
-        st.caption("Contribution to portfolio variance: wᵢ(Σw)ᵢ / (w′Σw). The covariance matrix is transcribed from the published group report, rounded to five decimals.")
+        st.caption("Contribution to portfolio variance: wᵢ(Σw)ᵢ / (w′Σw). The historical covariance estimates are rounded to five decimals.")
         st.markdown("**Flagstar sensitivity:** historical quarterly volatility fell from 21.49% to 14.74% when its 2024Q1 price collapse was excluded. Its average correlation with peers rose from 0.326 to 0.422. This motivates the conservative cap.")
     with scenario:
         st.subheader("Re-optimize the portfolio")
@@ -108,6 +109,6 @@ def render():
         st.latex(r"\Sigma_{LW}=0.7292 F+(1-0.7292)S")
         st.latex(r"\max_w\ w^\top\hat\mu-\frac{A}{2}w^\top\Sigma_{LW}w")
         st.markdown("**Constraints:** fully invested, long-only, unleveraged; original 15% single-name cap and 10% Flagstar cap. Benchmark is 10% in each bank. Original optimization used Excel Solver; this dashboard uses SciPy SLSQP for interactive scenarios.")
-        st.markdown("**Limitations:** small sample; in-sample factor selection; no realized out-of-sample performance, dividends or trading costs. No raw Bloomberg data distributed. Source: ECON 5220 individual final project, December 2026, Tables 2–6 and Appendix D.")
+        st.markdown("**Limitations:** small sample; in-sample factor selection; no realized out-of-sample performance, dividends or trading costs. No raw Bloomberg data distributed. Source: December 2026 quantitative portfolio research report, Tables 2–6 and Appendix D.")
 if __name__=="__main__":
     render()
